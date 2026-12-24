@@ -2,8 +2,17 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<title>彈幕拼圖工坊</title>
-<link rel="stylesheet" href="style.css">
+<script>
+  if (location.protocol === "http:" && location.hostname === "math-p5js.codinglu.tw") {
+    location.replace("https://math-p5js.codinglu.tw" + location.pathname + location.search + location.hash);
+  }
+</script>
+<link rel="canonical" href="https://math-p5js.codinglu.tw/">
+<script defer src="https://codinglu.tw/member-client.js?v=2"></script>
+<script defer src="https://codinglu.tw/codinglu-stats.js"></script>
+<title>彈幕拼圖工坊｜互動式數學與 p5.js 教學 · CodingLu</title>
+<meta name="description" content="動手組合速度、三角函數與軌跡，觀察彈幕的數學式和 p5.js 程式碼如何連動。">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -12,6 +21,7 @@
 
 <!-- Loading 畫面 -->
 <div id="loading">
+  <a class="codinglu-account" data-codinglu-member href="https://codinglu.tw/account" target="_blank" rel="noopener noreferrer">登入 CodingLu</a>
   <div id="loading-inner">
     <div id="loading-title">彈幕拼圖工坊</div>
     <div id="loading-sub">互動式數學彈道實驗室</div>
@@ -41,6 +51,7 @@
     <div id="side-tabs">
       <div class="side-tab active" data-tab="math">📐 數學式</div>
       <div class="side-tab" data-tab="code">💻 p5.js 程式碼</div>
+      <a class="codinglu-account" data-codinglu-member href="https://codinglu.tw/account" target="_blank" rel="noopener noreferrer">登入 CodingLu</a>
     </div>
     <div id="side-content">
 
