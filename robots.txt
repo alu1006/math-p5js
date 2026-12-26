@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://math-p5js.codinglu.tw/sitemap.xml

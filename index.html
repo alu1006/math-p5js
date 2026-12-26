@@ -2,17 +2,42 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
   if (location.protocol === "http:" && location.hostname === "math-p5js.codinglu.tw") {
     location.replace("https://math-p5js.codinglu.tw" + location.pathname + location.search + location.hash);
   }
 </script>
-<link rel="canonical" href="https://math-p5js.codinglu.tw/">
 <script defer src="https://codinglu.tw/member-client.js?v=ga1"></script>
 <script defer src="https://codinglu.tw/codinglu-stats.js?v=ga1"></script>
-<title>彈幕拼圖工坊｜互動式數學與 p5.js 教學 · CodingLu</title>
-<meta name="description" content="動手組合速度、三角函數與軌跡，觀察彈幕的數學式和 p5.js 程式碼如何連動。">
-<link rel="stylesheet" href="style.css?v=2">
+<title>p5.js 動畫與三角函數教學｜彈幕拼圖工坊｜CodingLu</title>
+<meta name="description" content="用拼圖方塊設計彈幕動畫，從正弦波、拋物線到螺旋軌跡，對照數學參數方程式與 p5.js 程式碼。挑一組範例，換個軌跡看看差異。">
+<link rel="canonical" href="https://math-p5js.codinglu.tw/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodingLu">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="p5.js 動畫與三角函數教學｜彈幕拼圖工坊">
+<meta property="og:description" content="用拼圖方塊設計彈幕動畫，從正弦波、拋物線到螺旋軌跡，對照數學參數方程式與 p5.js 程式碼。挑一組範例，換個軌跡看看差異。">
+<meta property="og:url" content="https://math-p5js.codinglu.tw/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "彈幕拼圖工坊",
+  "url": "https://math-p5js.codinglu.tw/",
+  "inLanguage": "zh-Hant-TW",
+  "description": "用拼圖方塊設計彈幕動畫，從正弦波、拋物線到螺旋軌跡，對照數學參數方程式與 p5.js 程式碼。挑一組範例，換個軌跡看看差異。",
+  "learningResourceType": "互動教材",
+  "teaches": "用參數方程式描述正弦波、拋物線與螺旋軌跡，並閱讀對應的 p5.js 動畫程式碼",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "CodingLu",
+    "url": "https://codinglu.tw/"
+  }
+}
+</script>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -23,23 +48,24 @@
 <div id="loading">
   <a class="codinglu-account" data-codinglu-member href="https://codinglu.tw/account" target="_blank" rel="noopener noreferrer">登入 CodingLu</a>
   <div id="loading-inner">
-    <div id="loading-title">彈幕拼圖工坊</div>
-    <div id="loading-sub">互動式數學彈道實驗室</div>
+    <h1 id="loading-title">彈幕拼圖工坊</h1>
+    <p id="loading-sub">用 p5.js 動畫學三角函數與軌跡</p>
     <div id="loading-formula">
       <span class="lf">x(t) = v·t</span>
       <span class="lf">y(t) = A·sin(ωt)</span>
       <span class="lf">R(θ)·v⃗</span>
     </div>
     <button id="loading-enter">點擊進入 →</button>
-    <div id="loading-hint">組合數學公式，設計你的彈幕</div>
+    <p id="loading-hint">先選「龍之呼吸」看正弦波，再換「花瓣雨」觀察拋物線。切換數學式與 p5.js 程式碼，看看每一段軌跡怎麼畫。</p>
+    <a class="lesson-link" href="https://codinglu.tw/resources">更多 CodingLu 互動教材</a>
   </div>
 </div>
 
 <!-- 主功能（載入後淡入） -->
-<div id="app">
+<main id="app" aria-label="彈幕動畫編輯器">
 <div id="top">
   <div id="canvas-wrap">
-    <canvas id="cv"></canvas>
+    <canvas id="cv" aria-label="根據發射器、軌跡、修飾與特效組合的彈幕動畫"></canvas>
     <div id="stats" style="position:absolute;top:8px;right:12px;font-size:10px;color:#aaa;text-align:right;pointer-events:none;line-height:1.8;background:rgba(255,255,255,0.8);padding:4px 8px;border-radius:4px;border:1px solid #eee;">
       子彈 <span id="s-bullets">0</span><br>
       已發射 <span id="s-fired">0</span><br>
@@ -111,7 +137,7 @@
 </div>
 
 <div id="ghost"></div>
-</div><!-- /#app -->
+</main><!-- /#app -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.3/p5.min.js"></script>
 <script src="bg.js"></script>
